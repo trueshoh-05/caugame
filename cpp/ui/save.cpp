@@ -15,23 +15,47 @@ void SaveData::write() const {
   for (const auto& [c, r] : results) f << "result " << c << " " << r.percent << " " << r.letter << " " << r.points << " " << r.mercy << "\n";
 }
 
-void SaveData::read() {
+int SaveData::read() {
   std::ifstream f(path());
   std::string line;
+  int damaged = 0;
   while (std::getline(f, line)) {
     std::istringstream in(line);
     std::string k;
-    in >> k;
-    if (k == "lang") in >> lang;
-    else if (k == "credits") in >> credits;
-    else if (k == "ammo") in >> maccoffee >> nescafe;
-    else if (k == "firstCoffee") in >> firstCoffee;
-    else if (k == "tics") in >> ticCount;
-    else if (k == "accepted") { std::string v; in >> v; accepted.push_back(v); }
-    else if (k == "upgrade") { std::string v; in >> v; upgrades.push_back(v); }
-    else if (k == "achievement") { std::string v; in >> v; achievements.push_back(v); }
-    else if (k == "wins") { std::string c; int w = 0; in >> c >> w; wins[c] = w; }
-    else if (k == "progress") { std::string c; in >> c; double s; while (in >> s) progress[c].push_back(s); }
-    else if (k == "result") { std::string c; Result r; in >> c >> r.percent >> r.letter >> r.points >> r.mercy; results[c] = r; }
+    if (!(in >> k)) continue;  // blank line
+    // Each line is read into temporaries and used only if it read cleanly: "credits banana"
+    // makes `in >> v` fail, and "credits 5 7" leaves a word over. Either way the line is skipped.
+    auto clean = [&in] { std::string extra; return !in.fail() && !(in >> extra); };
+    bool ok = true;
+    if (k == "lang") { std::string v; in >> v; ok = clean() && (v == "en" || v == "ru" || v == "uz"); if (ok) lang = v; }
+    else if (k == "credits") { int v = 0; in >> v; ok = clean() && v >= 0; if (ok) credits = v; }
+    else if (k == "ammo") { int a = 0, b = 0; in >> a >> b; ok = clean() && a >= 0 && b >= 0; if (ok) { maccoffee = a; nescafe = b; } }
+    else if (k == "firstCoffee") { bool v = false; in >> v; ok = clean(); if (ok) firstCoffee = v; }
+    else if (k == "tics") { int v = 0; in >> v; ok = clean() && v >= 0; if (ok) ticCount = v; }
+    else if (k == "accepted" || k == "upgrade" || k == "achievement") {
+      std::string v;
+      in >> v;
+      ok = clean();
+      if (ok) (k == "accepted" ? accepted : k == "upgrade" ? upgrades : achievements).push_back(v);
+    } else if (k == "wins") { std::string c; int w = 0; in >> c >> w; ok = clean() && w >= 0; if (ok) wins[c] = w; }
+    else if (k == "progress") {
+      std::string c;
+      std::vector<double> scores;
+      double v = 0;
+      in >> c;
+      while (in >> v) scores.push_back(v);
+      ok = !c.empty() && in.eof();  // stopped at the end of the line, not at a bad word
+      if (ok) progress[c] = scores;
+    } else if (k == "result") {
+      std::string c;
+      Result r;
+      in >> c >> r.percent >> r.letter >> r.points >> r.mercy;
+      ok = clean();
+      if (ok) results[c] = r;
+    } else {
+      ok = false;  // unknown key
+    }
+    if (!ok) damaged++;
   }
+  return damaged;
 }

@@ -20,14 +20,23 @@
 int main(int argc, char** argv) {
   bool bot = false, reset = false;
   std::string lang;
+  const char* usage = "CAU: Semester Survivor (terminal edition)\n  --lang en|ru|uz   --reset   --bot\n";
   for (int i = 1; i < argc; i++) {
     const std::string a = argv[i];
     if (a == "--bot") bot = true;
     else if (a == "--reset") reset = true;
-    else if (a == "--lang" && i + 1 < argc) lang = argv[++i];
-    else if (a == "--help" || a == "-h") {
-      std::printf("CAU: Semester Survivor (terminal edition)\n  --lang en|ru|uz   --reset   --bot\n");
+    else if (a == "--lang") {
+      lang = i + 1 < argc ? argv[++i] : "";
+      if (lang != "en" && lang != "ru" && lang != "uz") {
+        std::fprintf(stderr, "unknown language '%s': use en, ru or uz\n", lang.c_str());
+        return 2;
+      }
+    } else if (a == "--help" || a == "-h") {
+      std::printf("%s", usage);
       return 0;
+    } else {
+      std::fprintf(stderr, "unknown option '%s'\n%s", a.c_str(), usage);
+      return 2;
     }
   }
   int cols = 80, rows = 30;

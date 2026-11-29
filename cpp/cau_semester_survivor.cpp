@@ -647,7 +647,8 @@ struct SaveData {
   static std::string path() { return "cau_save.txt"; }
 
   void write() const;  // writes the whole file
-  void read();         // reads it back; a missing file leaves the defaults
+  int read();          // reads it back and returns how many damaged lines it skipped;
+                       // a missing file leaves the defaults
 };
 
 // ===== cpp/skin/glyphs.hpp =====
@@ -748,6 +749,7 @@ class Game {
   Text text_;
   SaveData save_;
   cau::Rng rng_;
+  int damagedSaveLines_ = 0;  // lines of cau_save.txt that could not be read
 
   void persist() { if (!bot_) save_.write(); }
 
@@ -2226,25 +2228,49 @@ void SaveData::write() const {
   for (const auto& [c, r] : results) f << "result " << c << " " << r.percent << " " << r.letter << " " << r.points << " " << r.mercy << "\n";
 }
 
-void SaveData::read() {
+int SaveData::read() {
   std::ifstream f(path());
   std::string line;
+  int damaged = 0;
   while (std::getline(f, line)) {
     std::istringstream in(line);
     std::string k;
-    in >> k;
-    if (k == "lang") in >> lang;
-    else if (k == "credits") in >> credits;
-    else if (k == "ammo") in >> maccoffee >> nescafe;
-    else if (k == "firstCoffee") in >> firstCoffee;
-    else if (k == "tics") in >> ticCount;
-    else if (k == "accepted") { std::string v; in >> v; accepted.push_back(v); }
-    else if (k == "upgrade") { std::string v; in >> v; upgrades.push_back(v); }
-    else if (k == "achievement") { std::string v; in >> v; achievements.push_back(v); }
-    else if (k == "wins") { std::string c; int w = 0; in >> c >> w; wins[c] = w; }
-    else if (k == "progress") { std::string c; in >> c; double s; while (in >> s) progress[c].push_back(s); }
-    else if (k == "result") { std::string c; Result r; in >> c >> r.percent >> r.letter >> r.points >> r.mercy; results[c] = r; }
+    if (!(in >> k)) continue;  // blank line
+    // Each line is read into temporaries and used only if it read cleanly: "credits banana"
+    // makes `in >> v` fail, and "credits 5 7" leaves a word over. Either way the line is skipped.
+    auto clean = [&in] { std::string extra; return !in.fail() && !(in >> extra); };
+    bool ok = true;
+    if (k == "lang") { std::string v; in >> v; ok = clean() && (v == "en" || v == "ru" || v == "uz"); if (ok) lang = v; }
+    else if (k == "credits") { int v = 0; in >> v; ok = clean() && v >= 0; if (ok) credits = v; }
+    else if (k == "ammo") { int a = 0, b = 0; in >> a >> b; ok = clean() && a >= 0 && b >= 0; if (ok) { maccoffee = a; nescafe = b; } }
+    else if (k == "firstCoffee") { bool v = false; in >> v; ok = clean(); if (ok) firstCoffee = v; }
+    else if (k == "tics") { int v = 0; in >> v; ok = clean() && v >= 0; if (ok) ticCount = v; }
+    else if (k == "accepted" || k == "upgrade" || k == "achievement") {
+      std::string v;
+      in >> v;
+      ok = clean();
+      if (ok) (k == "accepted" ? accepted : k == "upgrade" ? upgrades : achievements).push_back(v);
+    } else if (k == "wins") { std::string c; int w = 0; in >> c >> w; ok = clean() && w >= 0; if (ok) wins[c] = w; }
+    else if (k == "progress") {
+      std::string c;
+      std::vector<double> scores;
+      double v = 0;
+      in >> c;
+      while (in >> v) scores.push_back(v);
+      ok = !c.empty() && in.eof();  // stopped at the end of the line, not at a bad word
+      if (ok) progress[c] = scores;
+    } else if (k == "result") {
+      std::string c;
+      Result r;
+      in >> c >> r.percent >> r.letter >> r.points >> r.mercy;
+      ok = clean();
+      if (ok) results[c] = r;
+    } else {
+      ok = false;  // unknown key
+    }
+    if (!ok) damaged++;
   }
+  return damaged;
 }
 
 // ===== cpp/skin/glyphs.cpp =====
@@ -2417,7 +2443,7 @@ using namespace cau;
 
 Game::Game(bool bot, const std::string& langArg, bool reset) : bot_(bot) {
   data_.load(embedded::enemies(), embedded::courses(), embedded::professors(), embedded::campus(), embedded::rooms());
-  if (!reset && !bot) save_.read();
+  if (!reset && !bot) damagedSaveLines_ = save_.read();
   if (!langArg.empty()) save_.lang = langArg;
   text_.load(save_.lang);
   rng_.reseed(static_cast<uint32_t>(std::chrono::steady_clock::now().time_since_epoch().count()) | 1u);
@@ -2440,6 +2466,8 @@ void Game::title() {
   term::clear();
   term::write(std::string("\n\n  ") + col::yellow + col::bold + text_.t("ui.title") + col::reset + "\n");
   term::write(std::string("  ") + col::gray + text_.t("ui.subtitle") + col::reset + "\n\n");
+  if (damagedSaveLines_ > 0)
+    term::write(std::string("  ") + col::red + SaveData::path() + ": skipped " + std::to_string(damagedSaveLines_) + " damaged line(s); the rest of your progress is loaded" + col::reset + "\n\n");
   term::write(std::string("  ") + col::cyan + "@" + col::reset + "  ;  ;  ;   " + col::white + "[q]  [h]  [L]" + col::reset + "\n\n");
   const auto& tips = text_.raw("loadingTips").elements();
   if (!tips.empty()) term::write(std::string("  ") + col::gray + tips[static_cast<size_t>(rng_.uniform() * tips.size())].str() + col::reset + "\n\n");
@@ -2959,14 +2987,23 @@ int waitKey(bool bot, int botMs) {
 int main(int argc, char** argv) {
   bool bot = false, reset = false;
   std::string lang;
+  const char* usage = "CAU: Semester Survivor (terminal edition)\n  --lang en|ru|uz   --reset   --bot\n";
   for (int i = 1; i < argc; i++) {
     const std::string a = argv[i];
     if (a == "--bot") bot = true;
     else if (a == "--reset") reset = true;
-    else if (a == "--lang" && i + 1 < argc) lang = argv[++i];
-    else if (a == "--help" || a == "-h") {
-      std::printf("CAU: Semester Survivor (terminal edition)\n  --lang en|ru|uz   --reset   --bot\n");
+    else if (a == "--lang") {
+      lang = i + 1 < argc ? argv[++i] : "";
+      if (lang != "en" && lang != "ru" && lang != "uz") {
+        std::fprintf(stderr, "unknown language '%s': use en, ru or uz\n", lang.c_str());
+        return 2;
+      }
+    } else if (a == "--help" || a == "-h") {
+      std::printf("%s", usage);
       return 0;
+    } else {
+      std::fprintf(stderr, "unknown option '%s'\n%s", a.c_str(), usage);
+      return 2;
     }
   }
   int cols = 80, rows = 30;

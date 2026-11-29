@@ -21,5 +21,6 @@ struct SaveData {
   static std::string path() { return "cau_save.txt"; }
 
   void write() const;  // writes the whole file
-  void read();         // reads it back; a missing file leaves the defaults
+  int read();          // reads it back and returns how many damaged lines it skipped;
+                       // a missing file leaves the defaults
 };

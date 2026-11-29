@@ -12,7 +12,7 @@ using namespace cau;
 
 Game::Game(bool bot, const std::string& langArg, bool reset) : bot_(bot) {
   data_.load(embedded::enemies(), embedded::courses(), embedded::professors(), embedded::campus(), embedded::rooms());
-  if (!reset && !bot) save_.read();
+  if (!reset && !bot) damagedSaveLines_ = save_.read();
   if (!langArg.empty()) save_.lang = langArg;
   text_.load(save_.lang);
   rng_.reseed(static_cast<uint32_t>(std::chrono::steady_clock::now().time_since_epoch().count()) | 1u);
@@ -35,6 +35,8 @@ void Game::title() {
   term::clear();
   term::write(std::string("\n\n  ") + col::yellow + col::bold + text_.t("ui.title") + col::reset + "\n");
   term::write(std::string("  ") + col::gray + text_.t("ui.subtitle") + col::reset + "\n\n");
+  if (damagedSaveLines_ > 0)
+    term::write(std::string("  ") + col::red + SaveData::path() + ": skipped " + std::to_string(damagedSaveLines_) + " damaged line(s); the rest of your progress is loaded" + col::reset + "\n\n");
   term::write(std::string("  ") + col::cyan + "@" + col::reset + "  ;  ;  ;   " + col::white + "[q]  [h]  [L]" + col::reset + "\n\n");
   const auto& tips = text_.raw("loadingTips").elements();
   if (!tips.empty()) term::write(std::string("  ") + col::gray + tips[static_cast<size_t>(rng_.uniform() * tips.size())].str() + col::reset + "\n\n");

@@ -30,6 +30,7 @@ class Game {
   Text text_;
   SaveData save_;
   cau::Rng rng_;
+  int damagedSaveLines_ = 0;  // lines of cau_save.txt that could not be read
 
   void persist() { if (!bot_) save_.write(); }
 
