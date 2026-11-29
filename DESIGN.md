@@ -1,21 +1,20 @@
-# CAU: Semester Survivor — Design
+# CAU: Semester Survivor - Design
 
 A top-down shooter for computer science students at Central Asian University (CAU), Tashkent.
-You are a student; your assignments come alive as angry paper and you shoot them with your laptop,
-on a map of the real campus. One semester is three courses, takes 15–25 minutes and ends with a
-transcript and a GPA.
+You are a student, and your assignments come alive as angry paper, and you shoot them with your laptop on a map of the real campus. One semester is three courses, takes 15–25 minutes to complete, and ends with a
+transcript with GPA in it.
 
 Design goals:
-1. **Recognisably CAU.** Every screen has something only CAU students will get: the portal's
-   "No data" course pages, the professors' catchphrases, the guide paths, MacCoffee.
-2. **Pure shooter.** Move, shoot, dodge. No puzzles and no CS-knowledge questions; the humour is in
-   names, dialog and the interface.
-3. **Short stages.** A stage takes one to two minutes, so the game works on a phone in a queue.
+1. **Recognisably CAU** Every screen has something only CAU students will understand/get: the portal's
+   "No data" course pages, the professors' unique catchphrases, the guide paths, MacCoffee(all-nighter).
+2. **Pure shooter game ** Move, shoot, dodge the papers. The humour is in
+   names, dialog, and the interface.
+3. **Short stages** A stage takes one to two minutes, so the game can be played on a phone while waiting in a queue for food in the canteen.
 
 ## Core loop
 
 ```
-Campus → talk to a professor → quest card → enter the course's room
+Campus → talk to a professor → quest card for course → enter the course's room
        → one stage per grade component → course grade → back to campus
 After three courses → registrar (north-west building) → transcript + GPA
 ```
@@ -26,21 +25,21 @@ After three courses → registrar (north-west building) → transcript + GPA
 | Calculus for Engineers | Prof. Bezout Argminov | Lecture hall (main building, east wing) | CA 20 → Mid-term 30 → Final 50 |
 | Engineering Physics | Metroman | Physics lab (east building) | Mid-term 40 → Final 60 |
 
-The weights are the real ones from the CAU course portal, except Calculus (not confirmed).
+The weights are those published on the CAU course portal(except Calculus).
 
 ## Rules
 
 All numbers live in `src/data/enemies.json`.
 
 - **Weight = size of the fight.** Each course has 4,000 points of paper health in total; a stage
-  gets its weight's share. Continuous Assessment and Projects stages are waves of paper; mid-terms
+  gets its weight's share. Continuous Assessment and Projects stages are waves of paper; midterms
   and finals are a single boss holding the whole share.
 - **Deadline:** 20 s + 1.5 s per weight point. As it runs out, a red wall marked 23:59 sweeps in
   from the left and drains Sanity on contact.
 - **Stage score (out of 100):** 70 for clearing it + up to 20 for Sanity left + 10 for finishing
   before the deadline − 5 for a missed attendance sheet.
 - **Failing** (Sanity reaches 0) scores 40 × the share of paper destroyed and means a retake —
-  except in Prof. Admin's course, where he passes you with 70 (a C).
+  except in Prof. Admin's course, where he passes you with 70.
 - **Course grade** = stage scores weighted by the components → letter → grade points. Each course
   percent point earns one credit for laptop upgrades.
 
@@ -62,12 +61,12 @@ for Calculus, free-body arrows for Physics.
 ## Professors
 
 Professors are helpers. They give the quest, give tips, can be called once per stage, and can
-never be damaged. They appear only under the nicknames in `src/data/professors.json`.
+never be damaged. They appear only under the nicknames shown in `src/data/professors.json`.
 
 | Professor | Voice | Help (H) | Achievement |
 |---|---|---|---|
 | Prof. Admin Manzur | Warm, reassuring | *Stress detected*: +40 Sanity | *Curved*: pass his course without winning a stage |
-| Prof. Bezout Argminov | Few words; formulas on a whiteboard; Uzbek asides | *Isometry*: for 5 s no paper can come closer | *Q.E.D.*: finish his final with full Sanity |
+| Prof. Bezout Argminov | Few words; formulas on a whiteboard and Uzbek asides | *Isometry*: for 5 s no paper can come closer | *Q.E.D.*: finish his final with full Sanity |
 | Metroman | Adds "and whatnot" to about half his lines | *Time dilation*: freezes the deadline for 8 s | *Etc. and Whatnot*: hear it 50 times |
 
 ## Weapon, pickups, hazards
@@ -107,12 +106,12 @@ Walking from the south gate to the north-west building takes about 25 seconds.
 - All text is in `src/data/text/en.json`, `ru.json` and `uz.json`. Prof. Bezout's Uzbek asides
   stay in Uzbek in every language.
 
-## Content rules
+## Content code we followed
 
 - **Harmless tone.** The weapon is a laptop, the projectiles are semicolons and coffee, the
   enemies are paper. No guns, no blood, no human targets.
 - **No real names.** Professors appear only under their nicknames.
-- **No accent or appearance jokes.** Dialog is never written with imitated pronunciation.
+- **No accent or appearance jokes.** Dialog is never written with imitated pronunciation to avoid offending.
 - **No logos.** MacCoffee, Nescafe and CAU appear as text only; all drawings are original.
 - **Data, not code.** Adding a course, professor, enemy or room means editing `src/data/`, not
   the code.
