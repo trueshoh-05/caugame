@@ -3,7 +3,7 @@ import { balance, courses, getCourse, getProfessor } from './Data';
 import type { CourseResult } from './Save';
 import { Core } from '../core/Core';
 
-// Each rule runs in the C++ core (cpp/src/rules.cpp) when it is loaded; the TypeScript below is the fallback.
+// Each rule runs in the C++ core (cpp/rules/grades.cpp) when it is loaded; the TypeScript below is the fallback.
 
 const S = balance.scoring;
 

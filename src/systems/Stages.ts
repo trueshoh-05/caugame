@@ -51,7 +51,7 @@ export function buildWaves(kind: 'ca' | 'projects', budget: number): Spawn[][] {
 
 export function buildStage(courseId: string, index: number): Stage {
   if (Core.core) {
-    // C++ core (cpp/src/rules.cpp).
+    // C++ core (cpp/rules/stages.cpp).
     const p = Core.core.stage(courseId, index);
     const waves = p.waves.map((w) => w.map((sp) => (sp.hp === balance.enemies[sp.type].hp ? { type: sp.type } : { type: sp.type, hpOverride: sp.hp })));
     return { courseId, index, type: p.type, weight: p.weight, hpBudget: p.hpBudget, deadline: p.deadline, waves, boss: p.boss };

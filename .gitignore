@@ -5,3 +5,7 @@ playwright-report
 .scratch
 cpp/build
 dist-single
+cpp/cau
+cpp/cau_tests
+cpp/cau.exe
+cau_save.txt

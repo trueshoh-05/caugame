@@ -14,6 +14,9 @@ jobs:
           cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
           cmake --build cpp/build -j
           ./cpp/build/cau_tests
+      - name: Build with make as well
+        run: |
+          make -C cpp -j cau test
 
   terminal-edition:
     runs-on: ubuntu-latest
@@ -21,11 +24,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Regenerate the single-file terminal game and check it is committed
         run: |
-          python3 cpp/standalone/make_single_file.py
-          git diff --exit-code cpp/standalone || (echo "::error::run python3 cpp/standalone/make_single_file.py and commit"; exit 1)
+          python3 cpp/tools/make_single_file.py
+          git diff --exit-code cpp/cau_semester_survivor.cpp cpp/data/embedded_data.hpp || (echo "::error::run python3 cpp/tools/make_single_file.py and commit"; exit 1)
       - name: Compile it on its own and let the bot play a semester
         run: |
-          mkdir /tmp/alone && cp cpp/standalone/cau_semester_survivor.cpp /tmp/alone/
+          mkdir /tmp/alone && cp cpp/cau_semester_survivor.cpp /tmp/alone/
           cd /tmp/alone && g++ -std=c++17 -O2 -Wall -Wextra -Werror cau_semester_survivor.cpp -o cau
           ./cau --bot | tail -3 | grep "BOT GPA"
 
@@ -40,6 +43,6 @@ jobs:
       - name: Rebuild the WebAssembly core and check the committed build behaves the same
         run: |
           node scripts/core-fingerprint.mjs > committed.json
-          bash cpp/build-wasm.sh
+          bash cpp/tools/build-wasm.sh
           node scripts/core-fingerprint.mjs > rebuilt.json
           diff committed.json rebuilt.json || (echo "::error::src/core/generated is stale: run npm run build:core and commit it"; exit 1)

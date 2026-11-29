@@ -9,7 +9,7 @@ export interface Line { text: string; formula: boolean; lang?: string; speaker: 
 
 /** Fill {tic}: the phrase appears with the professor's chance, at most maxPerBox times per box. */
 export function insertTic(text: string, profId: string, rng?: () => number): { text: string; count: number } {
-  if (Core.core && !rng) return Core.core.insertTic(text, profId);  // C++ core (cpp/src/rules.cpp)
+  if (Core.core && !rng) return Core.core.insertTic(text, profId);  // C++ core (cpp/rules/tics.cpp)
   rng ??= Math.random;
   const p = getProfessor(profId);
   let count = 0;

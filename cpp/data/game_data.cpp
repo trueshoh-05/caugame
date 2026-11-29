@@ -1,5 +1,5 @@
 // Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
-#include "data.hpp"
+#include "data/game_data.hpp"
 
 #include <algorithm>
 #include <stdexcept>

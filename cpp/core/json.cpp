@@ -1,5 +1,5 @@
 // Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
-#include "json.hpp"
+#include "core/json.hpp"
 
 #include <cstdlib>
 #include <stdexcept>

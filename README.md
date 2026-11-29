@@ -34,7 +34,8 @@ On an iPhone, *Share → Add to Home Screen* runs the game full screen without t
 
 - **Game core — C++17** ([`cpp/`](cpp/README.md)). The rules (stages, scores, grades), the campus
   maths and the whole arena fight are written in C++ and compiled to WebAssembly with Emscripten,
-  so the browser runs the same code that the native tests check.
+  so the browser runs the same code that the native tests check. The same core also runs as a
+  complete text-mode game in the terminal.
 - **Shell — TypeScript + [Phaser 3](https://phaser.io)**, built with [Vite](https://vitejs.dev).
   It draws what the C++ simulation reports, plays sound, reads keyboard, mouse and touch input,
   and runs the menus, the campus walk and saving (in the browser's local storage).
@@ -54,10 +55,16 @@ src/
   core/              loads the WebAssembly core; generated/ holds the compiled C++ (committed)
   art/               pixel-art sprites, paper enemies, room drawing, the colour palette
   data/              campus map, courses, professors, balance, rooms, text in three languages
-cpp/
-  src/               the C++ game core
-  tests/             native tests for the core
-  standalone/        terminal edition: the same core as a text-mode game in one .cpp file
+cpp/                 the C++ game, one folder per part (details in cpp/README.md)
+  skin/              terminal look: colours, characters, drawing a frame
+  units/             the fight: student, papers, bosses, weapons, pickups, hazards
+  map/               the campus map: blocked tiles, buildings, paths
+  rules/             stages, scoring and grades, professors' verbal tics
+  data/              loading the JSON data; the data built into the terminal game
+  game/              the terminal game: menus, dialogue, stages, results, main()
+  ui/                terminal input and output, languages, the save file
+  core/              shared: JSON reader, random numbers, maths helpers
+  web/, tests/, tools/   WebAssembly bindings, native tests, build scripts
 tests/               browser tests (Playwright)
 public/              app manifest and icons (lets phones install the game full screen)
 reference/           the official campus plan the map was traced from
@@ -96,6 +103,9 @@ npm run build:core     # recompile the C++ core to WebAssembly (needs Emscripten
 npm run build:single   # the whole game as one HTML file: dist-single/cau-semester-survivor.html
 ```
 
+The terminal edition needs only a C++17 compiler: `cd cpp && make && ./cau` (see
+[`cpp/README.md`](cpp/README.md) for CMake, Visual Studio and the one-file version).
+
 ## Analytics
 
 The public site counts visits and a few anonymous game milestones (game started, course accepted,
@@ -109,8 +119,8 @@ This project was built with the help of **Claude** (Anthropic's AI assistant, us
 Code). In line with the course's academic-integrity rules, this is what it did and what we did.
 
 **Written with Claude:**
-- the source code: the C++ game core (`cpp/src/`), the terminal edition (`cpp/standalone/`), the
-  TypeScript/Phaser browser version (`src/`), and the tests (`tests/`, `cpp/tests/`);
+- the source code: the C++ game (`cpp/`: the core and the terminal edition), the TypeScript/Phaser
+  browser version (`src/`), and the tests (`tests/`, `cpp/tests/`);
 - the campus map grid (`src/data/campus.json`), traced from the official campus plan;
 - making the game run on the web: the WebAssembly build, the one-file build, the installable phone
   app, and the GitHub Pages deployment;

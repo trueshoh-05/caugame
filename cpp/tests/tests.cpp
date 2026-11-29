@@ -10,9 +10,9 @@
 #include <string>
 #include <vector>
 
-#include "../src/arena.hpp"
-#include "../src/campus.hpp"
-#include "../src/rules.hpp"
+#include "map/campus_map.hpp"
+#include "rules/tics.hpp"
+#include "units/arena.hpp"
 
 using namespace cau;
 

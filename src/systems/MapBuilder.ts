@@ -25,7 +25,7 @@ export function isWalkableChar(c: string): boolean { return !!campus.legend[c]?.
 
 /** Building id for each tile (-1 = none), found by flood fill from each building's seed. */
 export function buildingIndex(): Int16Array {
-  if (Core.core) return Int16Array.from(Core.core.campusBuildings());  // C++ core (cpp/src/campus.cpp)
+  if (Core.core) return Int16Array.from(Core.core.campusBuildings());  // C++ core (cpp/map/campus_map.cpp)
   const idx = new Int16Array(W * H).fill(-1);
   campus.buildings.forEach((b, bi) => {
     const stack: [number, number][] = [[b.seed[0], b.seed[1]]];

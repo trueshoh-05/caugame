@@ -26,7 +26,7 @@ const PICKUP_TEX: Record<string, string> = { maccoffee: 'sachet_maccoffee', nesc
 export interface ArenaData { courseId: string; stageIndex: number }
 
 /**
- * One stage of a course. The fight itself runs in the C++ core (cpp/src/arena.cpp, compiled
+ * One stage of a course. The fight itself runs in the C++ core (cpp/units/, compiled
  * to WebAssembly): this scene sends it input, draws the state it reports, and turns its
  * events into sound, particles and text.
  */

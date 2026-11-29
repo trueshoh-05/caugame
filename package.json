@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "playwright test",
-    "build:core": "bash cpp/build-wasm.sh",
+    "build:core": "bash cpp/tools/build-wasm.sh",
     "test:core": "cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release && cmake --build cpp/build && ./cpp/build/cau_tests",
     "build:single": "node scripts/make-single-html.mjs"
   },

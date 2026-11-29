@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-#include "data.hpp"
+#include "data/game_data.hpp"
 
 namespace cau {
 

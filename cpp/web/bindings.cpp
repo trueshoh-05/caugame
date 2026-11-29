@@ -9,9 +9,9 @@
 
 #include <memory>
 
-#include "arena.hpp"
-#include "campus.hpp"
-#include "rules.hpp"
+#include "map/campus_map.hpp"
+#include "rules/tics.hpp"
+#include "units/arena.hpp"
 
 using emscripten::val;
 using namespace cau;

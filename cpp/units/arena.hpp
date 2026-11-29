@@ -1,16 +1,20 @@
 // Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // The arena fight: one stage of a course, simulated without any graphics.
+// The class is declared here; its methods are split over the files in units/ (see below).
 //
 // The browser (Phaser) feeds input in with step(), reads positions back out, and turns the
 // events this produces into sound, particles and text. Native tests drive the same class
 // with a scripted player, so the whole fight logic is testable without a browser.
 #pragma once
+#include <cstdint>
 #include <string>
 #include <vector>
 
-#include "data.hpp"
-#include "rng.hpp"
-#include "rules.hpp"
+#include "core/rng.hpp"
+#include "data/game_data.hpp"
+#include "rules/grades.hpp"
+#include "rules/stages.hpp"
+#include "units/entities.hpp"
 
 namespace cau {
 
@@ -74,39 +78,6 @@ struct StageResult {
   double destroyedFraction = 0;
   std::string achievement;
 };
-
-struct Paper {
-  bool active = false, primary = true;
-  int kind = 0;
-  double x = 0, y = 0, hp = 0, maxHp = 0, r = 6;
-  double soggy = 0, soggyMult = 1, shotTimer = 0, jitter = 0, flash = 0, spawnT = 0, angle = 0;
-};
-
-struct Shot { bool active = false; int tex = 0; double x = 0, y = 0, vx = 0, vy = 0, life = 0, dmg = 0; };
-struct Cup { int kind = 0; double sx = 0, sy = 0, tx = 0, ty = 0, t = 0; };
-struct Pickup { bool active = false; std::string type; double x = 0, y = 0; };
-
-struct Boss {
-  bool alive = false;
-  std::string kind;
-  double hp = 0, maxHp = 0, x = 0, y = 0, r = 19;
-  std::string state = "idle";
-  double timer = 0, tx = 0, ty = 0, sx = 0, sy = 0, angle = 0, fireTimer = 0, summonTimer = 0;
-  int phase = 1;
-  double flash = 0, soggy = 0, soggyMult = 1;
-};
-
-struct PlayerState {
-  double x = 0, y = 0, vx = 0, vy = 0;
-  double dashTimer = 0, dashCooldown = 0, invuln = 0;
-  double dashX = 0, dashY = 1;
-  int facing = 1;
-  double cx() const { return x; }
-  double cy() const { return y - 11; }
-};
-
-// Enemy-shot textures, in the order the browser maps them.
-enum ShotTex { TexStaple = 0, TexRedPen, TexBubbleA, TexBubbleB, TexBubbleC, TexBubbleD };
 
 class ArenaSim {
  public:
@@ -224,34 +195,41 @@ class ArenaSim {
   void toast(const std::string& key, int tone, double a = 0, double b = 0) { emit(Ev::Toast, key, 0, 0, a, b, tone); }
   void floatText(double x, double y, const std::string& text, int tone, double size = 0, double n = 0) { emit(Ev::Float, text, x, y, size, n, tone); }
 
+  // player.cpp
   void movePlayer(double dt, const ArenaInput& in);
   bool overlapsDesk(double l, double t, double r, double b) const;
-  void addPickup(const std::string& type, double x, double y);
+  void damagePlayer(double n, bool ignoreInvuln = false);
+  void callProfessor();
+  // papers.cpp
   Paper* spawnPaper(const std::string& kind, double x, double y, double hp, bool primary);
   Paper* spawnPaperAtRandomSpawn(const std::string& kind, double hp);
   void nextWave();
+  void damagePaper(Paper& p, double dmg);
+  void updatePapers(double dt);
+  // boss.cpp
   void spawnBoss(const std::string& kind);
+  void damageBoss(double dmg);
+  void updateBoss(double dt);
+  // weapons.cpp
   bool aimPoint(const ArenaInput& in, double& ax, double& ay) const;
   void fire(double dt, const ArenaInput& in);
   void throwCoffee(const ArenaInput& in);
   void splash(const Cup& c);
-  void damagePaper(Paper& p, double dmg);
-  void damageBoss(double dmg);
-  void damagePlayer(double n, bool ignoreInvuln = false);
   void enemyShot(double x, double y, double ang, double speed, double dmg, int tex);
   bool inDesk(double x, double y) const;
   bool outside(double x, double y) const;
-  void callProfessor();
+  void updateShots(double dt);
+  void updateCups(double dt);
+  // pickups.cpp
+  void addPickup(const std::string& type, double x, double y);
+  void updatePickups();
+  // hazards.cpp
+  void updateWall(double dt);
+  void updateAttendance(double dt);
+  // arena.cpp
   void onCleared();
   void onFailed();
   void finish(bool cleared, int score, bool late, bool mercy);
-  void updateWall(double dt);
-  void updatePapers(double dt);
-  void updateBoss(double dt);
-  void updateShots(double dt);
-  void updateCups(double dt);
-  void updatePickups();
-  void updateAttendance(double dt);
 };
 
 }  // namespace cau
