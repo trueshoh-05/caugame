@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // CAU: Semester Survivor — standalone terminal edition.
 //
 // The same C++ game core as the browser version (rules, stages, grades, the arena fight),

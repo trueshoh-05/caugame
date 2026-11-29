@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Game data, read from the same JSON files the web game uses (src/data/*.json).
 // Nothing here is hard-coded: balance, courses, professors, rooms and the map all come from data.
 #pragma once

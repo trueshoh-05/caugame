@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import enemiesJson from '../data/enemies.json';
 import coursesJson from '../data/courses.json';
 import professorsJson from '../data/professors.json';

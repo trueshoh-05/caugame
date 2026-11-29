@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import Phaser from 'phaser';
 import { balance, getCourse, getProfessor, rooms, type Course, type Professor, type Room } from '../systems/Data';
 import { coursePercent } from '../systems/Grades';

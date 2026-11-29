@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 /** Endesga 32, one character per colour. '.' is transparent. */
 export const PALETTE: Record<string, string> = {
   q: '#be4a2f', Q: '#d77643', s: '#ead4aa', S: '#e4a672', u: '#b86f50', U: '#733e39', z: '#3e2731',

@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Native tests for the C++ game core. Build and run with:  cmake -S cpp -B cpp/build && cmake --build cpp/build && ctest --test-dir cpp/build
 #include <chrono>
 #include <cmath>

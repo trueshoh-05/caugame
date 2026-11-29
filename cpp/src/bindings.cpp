@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // JavaScript bindings (Emscripten embind). Only compiled for the WebAssembly build.
 //
 //   const core = new Module.Core(enemiesJson, coursesJson, professorsJson, campusJson, roomsJsonArray);

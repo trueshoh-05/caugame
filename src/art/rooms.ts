@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import Phaser from 'phaser';
 import { abgr } from './palette';
 import type { Room } from '../systems/Data';

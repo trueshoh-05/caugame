@@ -103,6 +103,29 @@ stage cleared or failed, course and semester completed) with
 [GoatCounter](https://www.goatcounter.com). No cookies, no names. Counting is off in development,
 in tests and in the one-file build; settings are in `src/data/analytics.json`.
 
+## AI assistance
+
+This project was built with the help of **Claude** (Anthropic's AI assistant, used through Claude
+Code). In line with the course's academic-integrity rules, this is what it did and what we did.
+
+**Written with Claude:**
+- the source code: the C++ game core (`cpp/src/`), the terminal edition (`cpp/standalone/`), the
+  TypeScript/Phaser browser version (`src/`), and the tests (`tests/`, `cpp/tests/`);
+- the campus map grid (`src/data/campus.json`), traced from the official campus plan;
+- making the game run on the web: the WebAssembly build, the one-file build, the installable phone
+  app, and the GitHub Pages deployment;
+- part of the in-game text, and the Russian and Uzbek translations.
+
+**By our team:**
+- the game idea, the design decisions and what to build next;
+- knowledge of the campus and its corrections (Avicenna Hall, Event Hall, the canteen, the
+  dormitory, coffee spots, Wi-Fi dead zones, no passage through the main building);
+- playing and testing the game, finding and reporting bugs, and checking every fix;
+- the domain (causurvivor.uz), the hosting setup and analytics;
+- studying the code so that each of us can explain it.
+
+Every source file starts with a comment pointing to this section.
+
 ## Credits and licences
 
 | What | Source | Licence |

@@ -1,3 +1,4 @@
+# Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 cmake_minimum_required(VERSION 3.16)
 project(cau_core CXX)
 

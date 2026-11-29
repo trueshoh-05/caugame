@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // The arena fight: one stage of a course, simulated without any graphics.
 //
 // The browser (Phaser) feeds input in with step(), reads positions back out, and turns the

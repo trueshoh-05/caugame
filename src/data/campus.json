@@ -216,8 +216,7 @@
  "buildings": [
   {
    "id": "main",
-   "name": "Main academic complex: east wing, south link and west wing around the tree courtyard (name to confirm)",
-   "nameConfirmed": false,
+   "name": "Avicenna Hall",
    "seed": [
     85,
     60
@@ -240,7 +239,7 @@
       64
      ],
      "side": "east",
-     "leadsTo": null,
+     "leadsTo": "computer_lab",
      "part": "west wing, courtyard side"
     },
     {
@@ -266,7 +265,7 @@
       77
      ],
      "side": "south",
-     "leadsTo": null,
+     "leadsTo": "physics_lab",
      "part": "south link"
     }
    ]
@@ -274,7 +273,6 @@
   {
    "id": "event_hall",
    "name": "Event Hall",
-   "nameConfirmed": true,
    "seed": [
     82,
     35
@@ -305,7 +303,6 @@
   {
    "id": "ae",
    "name": "Architecture and Engineering building",
-   "nameConfirmed": true,
    "seed": [
     35,
     66
@@ -328,7 +325,7 @@
       66
      ],
      "side": "east",
-     "leadsTo": "computer_lab"
+     "leadsTo": null
     },
     {
      "at": [
@@ -346,8 +343,7 @@
   },
   {
    "id": "nw",
-   "name": "North-west building (name to confirm)",
-   "nameConfirmed": false,
+   "name": "North-west building (registrar)",
    "seed": [
     72,
     14
@@ -376,8 +372,7 @@
   },
   {
    "id": "ne",
-   "name": "North-east building, by the east gate (name to confirm)",
-   "nameConfirmed": false,
+   "name": "Dormitory",
    "seed": [
     105,
     9
@@ -406,8 +401,7 @@
   },
   {
    "id": "annex",
-   "name": "Small annex building, L-shaped (name to confirm)",
-   "nameConfirmed": false,
+   "name": "Small annex building, L-shaped",
    "seed": [
     66,
     24
@@ -423,8 +417,7 @@
   },
   {
    "id": "annex_2",
-   "name": "Small annex building, square (name to confirm)",
-   "nameConfirmed": false,
+   "name": "Small annex building, square",
    "seed": [
     69,
     28
@@ -440,8 +433,7 @@
   },
   {
    "id": "east",
-   "name": "East building, next to the football pitch (name to confirm)",
-   "nameConfirmed": false,
+   "name": "East building, next to the football pitch",
    "seed": [
     97,
     40
@@ -464,14 +456,13 @@
       36
      ],
      "side": "west",
-     "leadsTo": "physics_lab"
+     "leadsTo": null
     }
    ]
   },
   {
    "id": "zigzag",
-   "name": "Zigzag-facade building (name to confirm)",
-   "nameConfirmed": false,
+   "name": "Canteen",
    "seed": [
     100,
     60
@@ -500,8 +491,7 @@
   },
   {
    "id": "south",
-   "name": "South building with the pyramid roof, by the main entrance (name to confirm)",
-   "nameConfirmed": false,
+   "name": "South building with the pyramid roof, by the main entrance",
    "seed": [
     111,
     82
@@ -551,8 +541,8 @@
   {
    "prof": "prof_admin",
    "at": [
-    47,
-    68
+    67,
+    62
    ]
   },
   {
@@ -565,8 +555,8 @@
   {
    "prof": "prof_metroman",
    "at": [
-    91,
-    38
+    75,
+    78
    ]
   }
  ],
@@ -574,33 +564,36 @@
   {
    "type": "coffee_point",
    "at": [
-    84,
-    86
-   ],
-   "gives": "maccoffee"
-  },
-  {
-   "type": "coffee_point",
-   "at": [
     72,
-    51
+    65
    ],
-   "gives": "maccoffee"
+   "gives": "nescafe",
+   "label": "Costa Coffee"
   },
   {
    "type": "coffee_point",
    "at": [
-    91,
-    18
+    99,
+    69
    ],
-   "gives": "nescafe"
+   "gives": "maccoffee",
+   "label": "Canteen"
   },
   {
    "type": "food_point",
    "at": [
-    105,
-    75
-   ]
+    103,
+    69
+   ],
+   "label": "Canteen"
+  },
+  {
+   "type": "food_point",
+   "at": [
+    110,
+    13
+   ],
+   "label": "Dormitory"
   }
  ],
  "props": [
@@ -672,12 +665,27 @@
   {
    "type": "wifi_dead",
    "rect": [
-    106,
-    28,
-    14,
-    24
+    56,
+    89,
+    22,
+    45
    ],
-   "note": "placeholder: the football pitch"
+   "note": "parking"
+  },
+  {
+   "type": "wifi_dead",
+   "rect": [
+    76,
+    116,
+    11,
+    10
+   ],
+   "note": "main entrance (south gate)"
+  },
+  {
+   "type": "wifi_dead",
+   "nearBoundary": 3,
+   "note": "tiles within 3 of the campus boundary"
   }
  ],
  "notes": [
@@ -685,9 +693,9 @@
   "North of row 0 the plan continues with a stadium and planned buildings; they are outside the red line and are not part of the map.",
   "The Architecture and Engineering building is missing from the 3D render (a lawn is shown in its place) but is on the 2D plan and on this map.",
   "Door 'at' is the building-edge tile that becomes the door; 'front' is the walkable tile directly outside it.",
-  "Which arena is behind which door, the coffee/food points and the Wi-Fi dead zone are guesses to be confirmed.",
   "Nov 2026 corrections: the long north wing is Event Hall, a separate building, not connected to the main complex; the red ribbon path was removed. The reference plan in reference/ predates these.",
-  "Nov 2026: the inferred archway through the south link does not exist; it is solid building, and the south-link door is where the guide path meets the facade."
+  "Nov 2026: the inferred archway through the south link does not exist; it is solid building, and the south-link door is where the guide path meets the facade.",
+  "Nov 2026: all courses are taught in Avicenna Hall (the main complex); the canteen is the zigzag building, the dormitory the north-east building; Costa Coffee is in the Avicenna Hall courtyard."
  ],
  "students": [
   {

@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { music } from './Data';
 import { Save } from './Save';
 import { soundFiles } from './AssetRegistry';

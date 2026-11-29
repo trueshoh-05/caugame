@@ -1,11 +1,12 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { test, expect } from '@playwright/test';
 import { boot, startGame, scenes } from './helpers';
 
 // Regression: walking into a door to enter a room, then choosing "Back to campus" after the
 // fight, must leave you on the campus, not throw you straight into the next fight.
 for (const [course, door, push] of [
-  ['computer_programming', [46, 66], [-1, 0]],   // AE building, east door (mercy pass: stage counts, next stage would start)
-  ['engineering_physics', [91, 36], [1, 0]],     // East building, west door (retake)
+  ['computer_programming', [67, 64], [-1, 0]],   // Avicenna Hall, west-wing door (mercy pass: stage counts, next stage would start)
+  ['engineering_physics', [77, 77], [0, -1]],    // Avicenna Hall, south door (retake)
 ] as const) {
   test(`back to campus after failing ${course} stays on campus`, async ({ page }) => {
     await boot(page);

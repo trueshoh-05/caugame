@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Minimal JSON reader for the game's data files. No third-party code.
 #pragma once
 #include <map>

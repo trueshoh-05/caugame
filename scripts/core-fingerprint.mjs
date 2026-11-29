@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Prints a behavioural fingerprint of a built C++ core: every stage plan plus a seeded,
 // scripted fight per stage. Two builds of the same C++ source print the same thing.
 //   node scripts/core-fingerprint.mjs [path/to/cau_core.mjs]

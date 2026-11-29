@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 # Build the C++ game core to WebAssembly for the browser.
 # Needs the Emscripten SDK (https://emscripten.org/docs/getting_started/downloads.html):
 #   source /path/to/emsdk/emsdk_env.sh && ./cpp/build-wasm.sh

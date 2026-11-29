@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // The campus map as data: which tiles block, which building each tile belongs to, and paths.
 #pragma once
 #include <string>

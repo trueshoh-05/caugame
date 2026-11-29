@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { test, expect } from '@playwright/test';
 
 const STUB = `window.__gc = []; window.goatcounter = { count: (v) => window.__gc.push(v) };

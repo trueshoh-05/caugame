@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Builds the whole game into ONE self-contained HTML file: dist-single/cau-semester-survivor.html.
 // It works when double-clicked (file://) and when uploaded to any static web host.
 import { execSync } from 'node:child_process';

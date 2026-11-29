@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Small deterministic random generator (xorshift32). Seeded from JS in the browser,
 // fixed in native tests, so a whole fight can be replayed exactly.
 #pragma once

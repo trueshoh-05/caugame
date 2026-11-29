@@ -21,9 +21,9 @@ After three courses → registrar (north-west building) → transcript + GPA
 
 | Course | Professor | Room | Stages (grade weights) |
 |---|---|---|---|
-| Computer Programming | Prof. Admin Manzur | Computer lab (AE building) | CA 20 → Mid-term 10 → Projects 20 → Final 50 |
-| Calculus for Engineers | Prof. Bezout Argminov | Lecture hall (main building, east wing) | CA 20 → Mid-term 30 → Final 50 |
-| Engineering Physics | Metroman | Physics lab (east building) | Mid-term 40 → Final 60 |
+| Computer Programming | Prof. Admin Manzur | Computer lab (Avicenna Hall, west wing) | CA 20 → Mid-term 10 → Projects 20 → Final 50 |
+| Calculus for Engineers | Prof. Bezout Argminov | Lecture hall (Avicenna Hall, east wing) | CA 20 → Mid-term 30 → Final 50 |
+| Engineering Physics | Metroman | Physics lab (Avicenna Hall, south side) | Mid-term 40 → Final 60 |
 
 The weights are those published on the CAU course portal(except Calculus).
 
@@ -74,12 +74,14 @@ never be damaged. They appear only under the nicknames shown in `src/data/profes
 - **C++'s Semicolon:** 30-shot clip, 6 shots/s; reloading shows "compiling...", firing on empty
   shows `error: expected ';'`.
 - **Coffee:** MacCoffee (splash, soggy paper moves at half speed) and Nescafe (bigger, saved
-  automatically for bosses). Coffee points on campus refill it.
-- **Pickups:** canteen food (+35 Sanity), deadline extension (freezes the wall 10 s), the Feynman
+  automatically for bosses). Costa Coffee (in the Avicenna Hall courtyard) refills Nescafe; the
+  canteen refills MacCoffee.
+- **Pickups:** food from the canteen or the dormitory (+35 Sanity at the start of the next stage), deadline extension (freezes the wall 10 s), the Feynman
   Lectures (Physics only, blocks one hit).
 - **Hazards:** the 23:59 wall; *Portal down* (the Submit portal shows 503 for 5 s if you clear the
   stage in the last seconds); *8 a.m. class* (slow until your first coffee); *Attendance sheet*
-  (catch it before it floats away or lose 5); *Wi-Fi dead zone* (no minimap).
+  (catch it before it floats away or lose 5); *Wi-Fi dead zones* (no minimap) in the parking lot,
+  at the main entrance and along the campus boundary.
 - **Upgrades** (bought with credits): SSD (faster reload), More RAM (45-shot clip), Bigger mug
   (wider splash), Dark Mode (cosmetic).
 
@@ -90,7 +92,9 @@ never be damaged. They appear only under the nicknames shown in `src/data/profes
 pixels per tile. Building outlines are kept true to the plan. Corrections from students who know
 the campus override the plan; they are listed in the file's `notes`:
 
-- The long building north of the main complex is **Event Hall**, a separate, non-academic building.
+- The main complex is **Avicenna Hall**; all three courses are taught there.
+- The long building north of it is **Event Hall**, a separate, non-academic building.
+- The zigzag building is the **canteen**; the north-east building is the **dormitory**.
 - The red ribbon path on the plan is not on the map.
 - There is no passage through the south side of the main building; the guide path ends at its door.
 
@@ -115,13 +119,3 @@ Walking from the south gate to the north-west building takes about 25 seconds.
 - **No logos.** MacCoffee, Nescafe and CAU appear as text only; all drawings are original.
 - **Data, not code.** Adding a course, professor, enemy or room means editing `src/data/`, not
   the code.
-
-## Not yet confirmed
-
-These are placeholders in the data:
-
-- Names of most buildings (only Architecture and Engineering and Event Hall are confirmed), and
-  which building each course is really taught in.
-- Calculus for Engineers grade weights (`confirmed: false` in `courses.json`).
-- CAU's grading scale (letter boundaries in `courses.json`).
-- Coffee and food spots and Wi-Fi dead zones.

@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { test, expect } from '@playwright/test';
 import { boot, startGame, state } from './helpers';
 import coursesData from '../src/data/courses.json' with { type: 'json' };

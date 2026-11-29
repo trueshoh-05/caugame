@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import Phaser from 'phaser';
 import { Player } from '../entities/Player';
 import { balance, campus, courses, courseForArena, getCourse, getProfessor, rooms } from '../systems/Data';
@@ -74,6 +75,20 @@ export class CampusScene extends Phaser.Scene {
     }
   }
 
+  /** Is tile (tx, ty) inside a zone of this type? Zones are rectangles or a strip along the campus edge. */
+  inZone(type: string, tx: number, ty: number): boolean {
+    return campus.zones.some((z) => {
+      if (z.type !== type) return false;
+      if (z.rect) return tx >= z.rect[0] && ty >= z.rect[1] && tx < z.rect[0] + z.rect[2] && ty < z.rect[1] + z.rect[3];
+      if (z.nearBoundary) {
+        // Near the edge = some tile within the margin is outside the campus ('.').
+        const m = z.nearBoundary;
+        for (let dy = -m; dy <= m; dy++) for (let dx = -m; dx <= m; dx++) if (charAt(tx + dx, ty + dy) === '.') return true;
+      }
+      return false;
+    });
+  }
+
   togglePlanOverlay(): void { this.planOverlay?.setVisible(!this.planOverlay.visible); }
 
   private onWake(): void {
@@ -111,10 +126,12 @@ export class CampusScene extends Phaser.Scene {
       const [x, y] = this.tileXY(p.at);
       const key = p.type === 'food_point' ? 'food_point' : 'coffee_point';
       this.add.image(x, y + T / 2, key).setOrigin(0.5, 1).setDepth(y + T / 2);
+      if (p.type === 'food_point' && p.label) txt(this, x, y - 8, p.label, { size: 5, color: COLORS.green, origin: [0.5, 1] }).setDepth(100003).setStroke('#181425', 2);
       if (p.type === 'coffee_point') {
         const gives = p.gives as 'maccoffee' | 'nescafe';
         const name = (balance.ammo as unknown as Record<string, { displayName: string; maxCarry: number }>)[gives];
-        txt(this, x, y - 8, name.displayName, { size: 5, color: COLORS.accent, origin: [0.5, 1] }).setDepth(y + 20);
+        const label = p.label ?? name.displayName;  // e.g. "Costa Coffee", "Canteen"
+        txt(this, x, y - 8, label, { size: 5, color: COLORS.accent, origin: [0.5, 1] }).setDepth(100003).setStroke('#181425', 2);
         this.interactables.push({ x, y, label: t('ui.coffee'), act: () => {
           const id = `${p.at}`;
           if ((this.coffeeCooldown[id] ?? 0) > this.time.now) { this.say('...', x, y); return; }
@@ -125,7 +142,7 @@ export class CampusScene extends Phaser.Scene {
             if (s.ammo[gives] < name.maxCarry) { s.ammo[gives] = Math.min(name.maxCarry, s.ammo[gives] + (gives === 'nescafe' ? 1 : 2)); got = true; }
           });
           Audio.play('sachet');
-          floatText(this, x, y - 10, got ? t('ui.pickupCoffee', { name: name.displayName }) : '6/6', COLORS.accent);
+          floatText(this, x, y - 10, got ? t('ui.pickupCoffee', { name: name.displayName }) : `${name.maxCarry}/${name.maxCarry}`, COLORS.accent);
         } });
       } else {
         this.interactables.push({ x, y, label: t('ui.talk'), act: () => {
@@ -267,7 +284,7 @@ export class CampusScene extends Phaser.Scene {
     this.player.updateMove(dt);
     const tx = Math.floor(this.player.x / T), ty = Math.floor((this.player.y - 2) / T);
     HudState.playerTile = [tx, ty];
-    HudState.wifiDead = campus.zones.some((z) => z.type === 'wifi_dead' && tx >= z.rect[0] && ty >= z.rect[1] && tx < z.rect[0] + z.rect[2] && ty < z.rect[1] + z.rect[3]);
+    HudState.wifiDead = this.inZone('wifi_dead', tx, ty);
     const under = charAt(tx, ty);
     this.aboveImg.setAlpha(under === 'a' ? 0.55 : under === 't' ? 0.7 : 1);
 

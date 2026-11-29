@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 const KEY = 'cau-semester-survivor-v1';
 
 export interface CourseResult { percent: number; letter: string; points: number; stageScores: number[]; wonStages: number; mercy: boolean }

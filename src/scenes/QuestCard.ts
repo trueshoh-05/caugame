@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import Phaser from 'phaser';
 import { getCourse, getProfessor, rooms } from '../systems/Data';
 import { t } from '../systems/Language';

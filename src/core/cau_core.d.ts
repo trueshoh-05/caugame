@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Types for the WebAssembly game core built from cpp/ (see cpp/src/bindings.cpp).
 export interface WasmStagePlan {
   courseId: string; index: number; type: string; weight: number; hpBudget: number; deadline: number; total: number;

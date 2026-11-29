@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import campusJson from '../data/campus.json';
 import coursesJson from '../data/courses.json';
 import professorsJson from '../data/professors.json';
@@ -7,20 +8,21 @@ import musicJson from '../data/music.json';
 export type XY = [number, number];
 
 export interface Door { at: XY; front: XY; side: string; leadsTo: string | null; part?: string }
-export interface Building { id: string; name: string; nameConfirmed: boolean; seed: XY; bbox: number[]; tiles: number; doors: Door[] }
+export interface Building { id: string; name: string; seed: XY; bbox: number[]; tiles: number; doors: Door[] }
 export interface Campus {
   size: XY; tileSize: number; planPixelsPerTile: number;
   legend: Record<string, { name: string; walkable: boolean; draw?: string }>;
   playerStart: XY; grid: string[]; buildings: Building[];
   gates: { id: string; at: XY; note?: string }[];
   npcs: { prof: string; at: XY }[];
-  pickups: { type: string; at: XY; gives?: string }[];
+  pickups: { type: string; at: XY; gives?: string; label?: string }[];
   props: { type: string; at: XY }[];
-  zones: { type: string; rect: number[]; note?: string }[];
+  // A zone is a rectangle [x, y, w, h] in tiles, or every walkable tile within `nearBoundary` tiles of the campus edge.
+  zones: { type: string; rect?: number[]; nearBoundary?: number; note?: string }[];
 }
 export interface Component { type: 'ca' | 'midterm' | 'projects' | 'final'; weight: number }
 export interface Course {
-  id: string; name: string; professor: string; arena: string; skin: string; confirmed: boolean;
+  id: string; name: string; professor: string; arena: string; skin: string;
   components: Component[]; portalPage: Record<string, string>; shieldPickup?: string;
 }
 export interface GradeBand { min: number; letter: string; points: number }
@@ -40,7 +42,7 @@ export interface EnemyDef {
 
 export const campus = campusJson as unknown as Campus;
 export const courses = coursesJson as unknown as {
-  semesterOrder: string[]; courses: Course[]; gradeScale: { confirmed: boolean; bands: GradeBand[] };
+  semesterOrder: string[]; courses: Course[]; gradeScale: { bands: GradeBand[] };
 };
 export const professors = (professorsJson as unknown as { professors: Professor[] }).professors;
 export const balance = enemiesJson as unknown as typeof enemiesJson & { enemies: Record<string, EnemyDef> };

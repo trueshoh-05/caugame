@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 """Merge the C++ core, the embedded data and the terminal front end into ONE .cpp file:
 cau_semester_survivor.cpp, which compiles on its own with any C++17 compiler."""
 import pathlib, re, subprocess, sys

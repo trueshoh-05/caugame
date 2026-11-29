@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 """Embed src/data/*.json into embedded_data.hpp so the terminal game runs without any files."""
 import json, pathlib
 

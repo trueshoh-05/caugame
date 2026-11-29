@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import Phaser from 'phaser';
 import { Audio } from '../systems/Audio';
 import { Input, type Action } from '../systems/Input';

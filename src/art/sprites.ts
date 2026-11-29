@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 /**
  * Hand-drawn pixel grids. One character per pixel, colours from palette.ts.
  * Every grid is registered in the AssetRegistry under its key, so any of them can

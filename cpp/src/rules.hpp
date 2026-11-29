@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Course rules: stages built from grade components, scoring, letters, GPA, and dialog tics.
 #pragma once
 #include <cmath>

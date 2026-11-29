@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { balance, getCourse } from './Data';
 import { Core } from '../core/Core';
 

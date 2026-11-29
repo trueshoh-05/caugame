@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { test, expect } from '@playwright/test';
 
 test('phone landscape 844x390: joystick moves, auto-fire shoots', async ({ browser }) => {

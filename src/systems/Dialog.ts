@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 import { getProfessor } from './Data';
 import { raw } from './Language';
 import { Save } from './Save';

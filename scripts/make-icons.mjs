@@ -1,3 +1,4 @@
+// Written with the help of Claude (Anthropic's AI assistant). See README.md, "AI assistance".
 // Draws the app icons (home-screen / install icons) from the game's own pixel-art student
 // (src/art/sprites.ts, player_0) on the game's background colour. No external art.
 // Usage: node scripts/make-icons.mjs   -> public/icon-180.png, icon-192.png, icon-512.png
