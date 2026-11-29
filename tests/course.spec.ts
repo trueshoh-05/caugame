@@ -36,8 +36,6 @@ test('Computer Programming can be completed by a scripted invulnerable player', 
     while (!(await scenes(page)).includes('Results')) {
       const a = (Date.now() - t0) / 1400;
       await page.evaluate(([x, y]) => (window as any).__game.move(x, y), [Math.sign(Math.sin(a)) * 0.8, Math.cos(a * 3) * 0.3]);
-      if (stage === 0 && Date.now() - t0 > 4000 && Date.now() - t0 < 4500) await page.screenshot({ path: 'docs/screens/arena-desktop.png' });
-      if (stage === 3 && Date.now() - t0 > 8000 && Date.now() - t0 < 8600) await page.screenshot({ path: 'docs/screens/final-boss-desktop.png' });
       await page.waitForTimeout(250);
       // Real time, not game time: on a slow machine the game clock runs slower than the wall clock.
       expect(Date.now() - t0, `stage ${stage} still running`).toBeLessThan(240_000);
@@ -45,7 +43,6 @@ test('Computer Programming can be completed by a scripted invulnerable player', 
     await page.evaluate(() => (window as any).__game.move(0, 0));
     console.log(`stage ${stage} cleared in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
     await page.waitForTimeout(300);
-    if (stage === 3) await page.screenshot({ path: 'docs/screens/results-desktop.png' });
     await page.keyboard.press('KeyE');
   }
   await page.waitForFunction(() => (window as any).__game.scenes().includes('Campus'), null, { timeout: 10_000 });

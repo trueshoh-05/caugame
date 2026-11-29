@@ -30,7 +30,6 @@ test('full semester ends in a transcript with a GPA', async ({ page }) => {
   await page.keyboard.press('KeyE');
   await page.waitForFunction(() => (window as any).__game.scenes().includes('Transcript'), null, { timeout: 10_000 });
   await page.waitForTimeout(300);
-  await page.screenshot({ path: 'docs/screens/transcript-desktop.png' });
   const gpa = await page.evaluate(() => (window as any).__game.Debug.lastGpa);
   expect(gpa).toBe(3);
 });

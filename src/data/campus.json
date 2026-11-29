@@ -686,7 +686,7 @@
   "The Architecture and Engineering building is missing from the 3D render (a lawn is shown in its place) but is on the 2D plan and on this map.",
   "Door 'at' is the building-edge tile that becomes the door; 'front' is the walkable tile directly outside it.",
   "Which arena is behind which door, the coffee/food points and the Wi-Fi dead zone are guesses to be confirmed.",
-  "Nov 2026 corrections from a CAU student: the long north wing is Event Hall, a separate building, not connected to the main complex; the red ribbon path was removed. The reference plan in reference/ predates these.",
+  "Nov 2026 corrections: the long north wing is Event Hall, a separate building, not connected to the main complex; the red ribbon path was removed. The reference plan in reference/ predates these.",
   "Nov 2026: the inferred archway through the south link does not exist; it is solid building, and the south-link door is where the guide path meets the facade."
  ],
  "students": [

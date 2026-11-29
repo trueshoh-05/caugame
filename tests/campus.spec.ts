@@ -13,7 +13,6 @@ test('campus collision matches campus.json and every walkable tile is reachable'
   }
   const r = await page.evaluate(() => (window as any).__game.reachability());
   expect(r.reached).toBe(r.walk);
-  await page.screenshot({ path: 'docs/screens/campus-desktop.png' });
 });
 
 test('player collides with buildings and walks', async ({ page }) => {

@@ -2,72 +2,119 @@
 
 *Unofficial student game, not affiliated with Central Asian University.*
 
-A free browser game for computer science students at **Central Asian University (CAU), Tashkent**.
-You are a student. Your assignments have come alive as angry paper. Your weapon is your laptop:
-it fires C++'s Semicolons, and you can throw coffee. Professors hand out the quests and help;
-they can never be hit.
+**Play: [causurvivor.uz](https://causurvivor.uz)** — in the browser, on a computer or a phone.
 
-One semester is three courses — Computer Programming, Calculus for Engineers and Engineering
-Physics — played on a tile-for-tile map of the real campus. Each course follows its real grade
-components; the bigger the component, the bigger the fight. A semester takes 15–25 minutes and
-ends with a transcript and a GPA you can share.
+A top-down shooter set on the campus of Central Asian University (CAU), Tashkent. You are a
+computer science student; your assignments come alive as angry paper, and you shoot them with
+your laptop. Professors hand out the quests and help you; they can never be hit. One semester is
+three courses — Computer Programming, Calculus for Engineers and Engineering Physics — each built
+from its real grade components, and ends with a transcript and a GPA.
+
+The game design is in [`DESIGN.md`](DESIGN.md).
 
 ## How to play
 
-| | Desktop | Phone (landscape) |
+| | Computer | Phone (landscape) |
 |---|---|---|
-| Move | WASD or arrow keys | Left thumb: floating joystick |
-| Fire semicolons | Aim with the mouse, hold left click | Automatic, aimed at the nearest paper |
+| Move | WASD or arrow keys | Left thumb: joystick |
+| Fire semicolons | Aim with the mouse, hold left click | Automatic, at the nearest paper |
 | Throw coffee | Right click or Q | Coffee button |
-| Dash ("all-nighter") | Space | Dash button |
-| Talk / enter a door | E | Tap the button that appears |
+| Dash | Space | Dash button |
+| Talk / enter / submit | E | Button on the right |
 | Call the professor (once per stage) | H | Help button |
-| Reload early | R | — |
+| Reload | R | — |
 
-1. Walk across campus to a professor (the one with the **!**) and talk to them.
-2. Read the quest card — it looks just like the course page on the portal ("No data" and all) — and accept.
-3. Walk into the course's room. Each grade component is one stage: clear the wave or beat the boss before the **23:59** wall reaches you, then step into **Submit**.
-4. Finish all three courses, then visit the registrar (north-west building) for your transcript.
+Talk to the professor with the **!** above their head, accept the quest, and walk into the
+course's room. Each grade component is one stage: clear it before the 23:59 wall reaches you, then
+submit. After all three courses, collect your transcript in the north-west building.
 
-Tips: soggy paper is slow paper. Nescafe is saved for bosses automatically. Prof. Admin Manzur never fails anyone.
+On an iPhone, *Share → Add to Home Screen* runs the game full screen without the browser bars.
 
-## Development
+## How it is built
+
+- **Game core — C++17** ([`cpp/`](cpp/README.md)). The rules (stages, scores, grades), the campus
+  maths and the whole arena fight are written in C++ and compiled to WebAssembly with Emscripten,
+  so the browser runs the same code that the native tests check.
+- **Shell — TypeScript + [Phaser 3](https://phaser.io)**, built with [Vite](https://vitejs.dev).
+  It draws what the C++ simulation reports, plays sound, reads keyboard, mouse and touch input,
+  and runs the menus, the campus walk and saving (in the browser's local storage).
+- **Content is data.** The map, courses, professors, every balance number, the arena rooms and
+  all text (English, Russian, Uzbek) are JSON files in `src/data/`. Adding a course or an enemy
+  does not need new code.
+- **No asset files.** Sprites are pixel grids written in code, sound is synthesised at runtime,
+  and music is a small step sequencer.
+
+## Project structure
+
+```
+src/
+  main.ts            starts the game: loads the C++ core, then Phaser
+  scenes/            one file per screen: Menu, Campus, Arena, Results, Transcript, HUD, Dialog, ...
+  systems/           input, audio, saving, languages, map building, grades, stages, analytics
+  core/              loads the WebAssembly core; generated/ holds the compiled C++ (committed)
+  art/               pixel-art sprites, paper enemies, room drawing, the colour palette
+  data/              campus map, courses, professors, balance, rooms, text in three languages
+cpp/
+  src/               the C++ game core
+  tests/             native tests for the core
+  standalone/        terminal edition: the same core as a text-mode game in one .cpp file
+tests/               browser tests (Playwright)
+public/              app manifest and icons (lets phones install the game full screen)
+reference/           the official campus plan the map was traced from
+scripts/             build helpers: one-file HTML build, app icons, core check for CI
+.github/workflows/   deploy to GitHub Pages; build and test the C++ core
+```
+
+Why some of these exist:
+
+- **`tests/` and `cpp/tests/`** — the game has many moving parts (map, doors, three courses,
+  scoring, phone controls). The tests play the game automatically, so a change that breaks
+  something is caught before it reaches the site. The browser tests drive the real game through
+  a debug handle (`window.__game`, only active in development or with `?debug`).
+- **`.github/workflows/`** — every push to `main` builds the game and publishes it to
+  causurvivor.uz; the C++ workflow runs the native tests and checks that the committed
+  WebAssembly was rebuilt after the last C++ change.
+- **`src/core/generated/`** — the compiled C++ is committed, so the game builds with only
+  Node.js installed; Emscripten is needed only when the C++ changes.
+- **`reference/`** — the source of the map. In development, the **M** key lays the rotated plan
+  over the map to check the tracing.
+- **`src/scenes/ArenaTs.ts`** — the original TypeScript version of the arena, used if the
+  WebAssembly fails to load (or with `?core=ts`).
+
+## Running it locally
+
+Needs [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 npm install
-npm run dev       # dev server with the debug handle (window.__game) and the M plan overlay
-npm run build     # type-check and build to dist/
-npm run preview   # serve the build
-npm test          # Playwright tests (Chromium; saves screenshots to docs/screens/)
-npm run score     # run the scorer (see below)
+npm run dev            # http://localhost:5173, with the debug handle and the M overlay
+npm run build          # type-check and build into dist/
+npm run preview        # serve the build
+npm test               # browser tests
+npm run test:core      # native C++ tests (needs CMake and a C++17 compiler)
+npm run build:core     # recompile the C++ core to WebAssembly (needs Emscripten)
+npm run build:single   # the whole game as one HTML file: dist-single/cau-semester-survivor.html
 ```
-
-**The game core is C++.** The rules and the arena fight live in [`cpp/`](cpp/README.md) (C++17),
-compiled to WebAssembly; Phaser draws what the C++ simulation reports. `npm run test:core` runs
-the native C++ tests, `npm run build:core` rebuilds the WebAssembly (needs Emscripten).
-Add `?core=ts` to the URL to play the original TypeScript version of the arena.
-There is also a **terminal edition**: one C++ file, no dependencies — see [`cpp/standalone/`](cpp/standalone/README.md).
-
-Stack: C++17 core (WebAssembly), Phaser 3, TypeScript (strict), Vite. No backend, no asset files: sprites are pixel grids in
-`src/art/`, sound is synthesised in `src/systems/Audio.ts`, music patterns live in `src/data/music.json`.
-All content is data: `src/data/campus.json` (map), `courses.json`, `professors.json`, `enemies.json`
-(every balance number), `rooms/*.json` (arenas) and `text/<lang>.json` (English, Russian, Uzbek).
-Adding a professor, course, enemy or room needs no new code.
-
-Pushing to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`).
-
-## The scorer
-
-`scorer/score.mjs` rates the game out of 10 against `CLAUDE.md` and `GAME_PLAN.md`:
-it analyses the repository, serves the production build and plays it in headless Chromium
-(desktop and a 844×390 touch phone), and runs the Playwright suite. It writes a report with
-prioritised feedback to `scorer/reports/gen-N.md` and a row to `scorer/HISTORY.md`.
-See `scorer/README.md` for the criteria and the improvement log.
 
 ## Analytics
 
-On the public site (causurvivor.uz) visits and a few anonymous game milestones (game started, course accepted, stage cleared or failed, course and semester completed) are counted with [GoatCounter](https://www.goatcounter.com): no cookies, no names, nothing personal. Counting is off in development, in tests (`?debug`) and in the one-file build. Settings: `src/data/analytics.json`.
+The public site counts visits and a few anonymous game milestones (game started, course accepted,
+stage cleared or failed, course and semester completed) with
+[GoatCounter](https://www.goatcounter.com). No cookies, no names. Counting is off in development,
+in tests and in the one-file build; settings are in `src/data/analytics.json`.
 
-## Credits
+## Credits and licences
 
-See [CREDITS.md](CREDITS.md). Professors appear only under their in-game names.
+| What | Source | Licence |
+|---|---|---|
+| Game engine | [Phaser 3](https://phaser.io) | MIT |
+| Build tool | [Vite](https://vitejs.dev) | MIT |
+| C++ to WebAssembly compiler (build time) | [Emscripten](https://emscripten.org) | MIT / NCSA |
+| Font | [Noto Sans Mono](https://fonts.google.com/noto/specimen/Noto+Sans+Mono), loaded from Google Fonts | SIL Open Font License |
+| Colour palette | [Endesga 32](https://lospec.com/palette-list/endesga-32) | Free to use |
+| Visit counting | [GoatCounter](https://www.goatcounter.com) | Hosted service |
+| Campus layout | Traced from the official CAU campus plan | — |
+| Sprites, sound, music, text | Original, part of this project | — |
+
+Professors appear only under in-game nicknames. MacCoffee, Nescafe and CAU appear as text only;
+there are no logos in the game.

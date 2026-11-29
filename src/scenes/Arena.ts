@@ -356,7 +356,7 @@ export class ArenaScene extends Phaser.Scene {
     });
   }
 
-  // ---------------------------------------------------------------- debug handle (tests, scorer)
+  // ---------------------------------------------------------------- debug handle (tests)
 
   get player(): { x: number; y: number } { return { x: this.st.x, y: this.st.y }; }
   teleport(x: number, y: number): void { this.sim.debugTeleport(x, y); this.st = this.sim.state(); }

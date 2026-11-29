@@ -32,8 +32,20 @@ WebAssembly fails to load) the game runs the original TypeScript arena instead.
 
 ## Terminal edition
 
-`standalone/` turns this core into a complete game you can play in a terminal, as one C++ file
-with no dependencies: see [`standalone/README.md`](standalone/README.md).
+`standalone/` turns the same core into a complete game played in a terminal: quests, every stage
+and boss drawn as coloured characters, results, shop and transcript. `make_single_file.py` merges
+the core, the game data (via `embed_data.py`) and `main.cpp` into one file,
+`standalone/cau_semester_survivor.cpp`, that builds with any C++17 compiler and no libraries:
+
+```bash
+clang++ -std=c++17 -O2 cau_semester_survivor.cpp -o cau && ./cau      # macOS / Linux (g++ works too)
+cl /std:c++17 /O2 /EHsc /utf-8 cau_semester_survivor.cpp              # Windows
+```
+
+WASD or arrows move, semicolons fire automatically, Space dashes, Q throws coffee, H calls the
+professor, X leaves the room. Options: `--lang ru|uz`, `--reset`, `--bot` (a scripted player plays
+a whole semester; CI uses it). After changing the core or the data, regenerate the file with
+`python3 cpp/standalone/make_single_file.py`.
 
 ## Build and test
 
